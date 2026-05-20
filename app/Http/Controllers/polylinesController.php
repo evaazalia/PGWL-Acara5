@@ -97,7 +97,11 @@ class polylinesController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $data = [
+            'title' => 'Edit Polyline',
+            'id' => $id,
+        ];
+        return view('map-edit-polyline', $data);
     }
 
     /**
@@ -105,7 +109,58 @@ class polylinesController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        // validasi input
+        $request->validate(
+            [
+                'geometry' => 'required',
+                'name' => 'required|string|max:255',
+                'description' => 'required|string',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            ],
+            [
+                'geometry.required'=> 'Field geometry harus diisi.',
+                'name.required'=> 'Field nama harus diisi.',
+                'name.string'=> 'Field nama harus berupa string.',
+                'name.max'=> 'Field nama tidak boleh lebih dari 255 karakter.',
+                'description.required'=> 'Field deskripsi harus diisi.',
+                'description.string'=> 'Field deskripsi harus berupa string.',
+                'image.image'=> 'File harus berupa file gambar.',
+                'image.mimes'=> 'File gambar harus berupa file dengan ekstensi jpeg, png, atau jpg.',
+                'image.max'=> 'Ukuran file gambar tidak boleh lebih dari 2MB.',
+            ]
+        );
+
+
+        //membuat direktori image apabila belum tersedia
+        if (!is_dir('storage/images')) {
+            mkdir('./storage/images', 0777);
+            }
+
+        $image_old = $this->polylines->find($id)->image;
+
+        // simpan file image ke direktori storage/images dan menyimpan nama file ke database
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $name_image = time() . "_polyline." . strtolower($image->getClientOriginalExtension());
+            $image->move('storage/images', $name_image);
+            } else {
+                $name_image = $image_old;
+                }
+
+        $data = [
+            'geom' => $request->geometry,
+            'name' => $request->name,
+            'description' => $request->description,
+            'image' => $name_image,
+        ];
+
+        // simpan data ke database menggunakan Eloquent agar created_at/updated_at otomatis terisi
+        if (!$this->polylines->find($id)->update($data)) {
+            return redirect()->route('peta')->with('error', 'Gagal memperbarui data polyline.');
+        }
+
+        // kembali ke halaman peta
+        return redirect()->route('peta')->with('success', 'Data polyline berhasil diperbarui.');
     }
 
     /**

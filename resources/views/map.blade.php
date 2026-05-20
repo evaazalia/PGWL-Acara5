@@ -300,17 +300,28 @@
                 var routedelete = "{{ route('point.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
 
+                //route edit point
+                var routeedit = "{{ route('point.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
+
                 // variable popup content
                 var popup_content = "Nama: " + feature.properties.name + "<br>" + "Deskripsi: " + feature
                     .properties.description + "<br>" + "Dibuat: " + feature.properties.created_at +
                     "<br>" + "<img src='{{ asset('storage/images') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='200'>"+"<br>" +
-                    "<form action='"+routedelete+"' method='post' onclick='return confirm(\"Are you sure you want to delete this point?\")'>" +
+                    "' alt='' class='img-thumbnail' width='200'>" + "<br>" +
+                    "<div class='row'>" +
+                    "<div class='col-2'>" +
+                    "<form action='" + routedelete +
+                    "' method='post' onclick='return confirm(\"Are you sure you want to delete this point?\")'>" +
                     '@csrf' +
                     '@method('DELETE')' +
                     "<button type='submit' class='btn btn-sm btn-danger mt-2' title='Delete point'><i class='fa-solid fa-trash-can'></i></button>" +
-                    "</form>";
-
+                    "</form>" +
+                    "</div>" +
+                    "<div class='col-2'>" +
+                    "<a href='"+routeedit+"' class='btn btn-warning btn-sm mt-2' title='Edit point'><i class='fa-solid fa-pen-to-square'></i></a>" +
+                    "</div>" +
+                    "</div>";
 
                 layer.on({
                     click: function(e) {
@@ -335,16 +346,28 @@
                 var routedelete = "{{ route('polyline.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
 
+                //route edit polyline
+                var routeedit = "{{ route('polyline.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
+
                 // variable popup content
                 var popup_content = "Nama: " + feature.properties.name + "<br>" + "Deskripsi: " + feature
                     .properties.description + "<br>" + "Dibuat: " + feature.properties.created_at +
                     "<br>" + "<img src='{{ asset('storage/images') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='200'>"+
-                    "<form action='"+routedelete+"' method='post' onclick='return confirm(\"Are you sure you want to delete this polyline?\")'>" +
+                    "' alt='' class='img-thumbnail' width='200'>" + "<br>" +
+                    "<div class='row'>" +
+                    "<div class='col-2'>" +
+                    "<form action='" + routedelete +
+                    "' method='post' onclick='return confirm(\"Are you sure you want to delete this polyline?\")'>" +
                     '@csrf' +
                     '@method('DELETE')' +
                     "<button type='submit' class='btn btn-sm btn-danger mt-2' title='Delete polyline'><i class='fa-solid fa-trash-can'></i></button>" +
-                    "</form>";
+                    "</form>" +
+                    "</div>" +
+                    "<div class='col-2'>" +
+                    "<a href='" + routeedit + "' class='btn btn-warning btn-sm mt-2' title='Edit polyline'><i class='fa-solid fa-pen-to-square'></i></a>" +
+                    "</div>" +
+                    "</div>";
 
                 layer.on({
                     click: function(e) {
@@ -369,16 +392,28 @@
                 var routedelete = "{{ route('polygon.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
 
+                //route edit polygon
+                var routeedit = "{{ route('polygon.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
+
                 // variable popup content
                 var popup_content = "Nama: " + feature.properties.name + "<br>" + "Deskripsi: " + feature
                     .properties.description + "<br>" + "Dibuat: " + feature.properties.created_at +
                     "<br>" + "<img src='{{ asset('storage/images') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='200'>"+
-                    "<form action='"+routedelete+"' method='post' onclick='return confirm(\"Are you sure you want to delete this polygon?\")'>" +
+                    "' alt='' class='img-thumbnail' width='200'>" + "<br>" +
+                    "<div class='row'>" +
+                    "<div class='col-2'>" +
+                    "<form action='" + routedelete +
+                    "' method='post' onclick='return confirm(\"Are you sure you want to delete this polygon?\")'>" +
                     '@csrf' +
                     '@method('DELETE')' +
                     "<button type='submit' class='btn btn-sm btn-danger mt-2' title='Delete polygon'><i class='fa-solid fa-trash-can'></i></button>" +
-                    "</form>";
+                    "</form>" +
+                    "</div>" +
+                    "<div class='col-2'>" +
+                    "<a href='"+routeedit+"' class='btn btn-warning btn-sm mt-2' title='Edit polygon'><i class='fa-solid fa-pen-to-square'></i></a>" +
+                    "</div>" +
+                    "</div>";
 
                 layer.on({
                     click: function(e) {
@@ -395,7 +430,13 @@
 
         // Control Layer
         var baseMaps = {
-
+            "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }),
+            "Satellite": L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+            }),
         };
 
         var overlayMaps = {
