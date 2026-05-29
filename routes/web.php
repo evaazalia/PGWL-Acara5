@@ -6,14 +6,14 @@ use App\Http\Controllers\polygonsController;
 use App\Http\Controllers\polylinesController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// Route::get('/', function () {
+//     return view('welcome');
+// })->name('home');
 
-Route::get('/peta', [pageController::class, 'peta'])->name('peta');
+Route::get('/', [pageController::class, 'landingpage'])->name('home');
+Route::get('/peta', [pageController::class, 'peta'])->middleware(['auth', 'verified'])->name('peta');
 
 Route::get('/tabel',[pageController::class, 'table'])->name('tabel');
-
 
 Route::post('/point/store', [PointsController::class, 'store'])->name('point.store');
 // delete points
